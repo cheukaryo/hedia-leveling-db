@@ -15,6 +15,9 @@ h1{font:700 26px "Gowun Batang",serif;margin:0}
 main{padding-bottom:48px}
 .jobbar{display:flex;gap:2px;align-items:center;padding:6px;margin:16px 0;background:var(--sf);border:1px solid var(--ln);border-radius:999px;box-shadow:var(--sh);overflow-x:auto;scrollbar-width:none}
 .jobbar::-webkit-scrollbar{display:none}
+.jarr{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:34px;padding:0 0 3px;border:1px solid var(--ln);border-radius:50%;background:var(--sf);color:var(--ink);box-shadow:var(--sh);font:400 22px/1 "Noto Sans KR",sans-serif;cursor:pointer;align-items:center;justify-content:center}.jarr.l{left:8px}.jarr.r{right:8px}.jarr:hover{background:var(--acs);border-color:var(--ac)}
+@media(hover:hover) and (pointer:fine){.jw.cl:hover .jarr.l,.jw.cr:hover .jarr.r{display:inline-flex}#jobs.cs{cursor:grab}#jobs.drag{cursor:grabbing}}
+
 .jobbar button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:var(--mut);border-radius:999px;padding:10px 16px;font:500 15px/1 "Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
 .jobbar button:hover{background:var(--acs);color:var(--ink)}
 .jobbar .sep{width:1px;height:20px;background:var(--ln);flex:none;margin:0 4px}
@@ -88,7 +91,7 @@ tr.bulk td{opacity:.55}tr.bulk:hover td{opacity:1}
 .tsw{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:4px}.th.ico-only{padding:4px;border-radius:50%;flex:none}.th.ico-only .dot{width:22px;height:22px}.th.ico-only:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .dot{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px var(--ln);flex:none}
 [hidden]{display:none!important}
-#secs button{font-size:16px}#navwrap #jobs{margin-top:-6px}
+#secs button{font-size:16px}.jw{position:relative;margin-top:-6px}.jw[hidden]{display:none}#navwrap #jobs{user-select:none;-webkit-user-select:none}
 .jn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.cnt .jn{margin-right:10px}
 .mpills{display:flex;flex-wrap:wrap;gap:6px}
 .mpills button{border:1px solid var(--ln);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
@@ -165,7 +168,7 @@ details.stg[open]>.sh{border-bottom:1px solid var(--ln)}.stg.stq .sh{background:
 </style></head><body>
 <header><h1><button type="button" class="ttl" data-sec="home">채집·제작 레벨링 DB</button></h1><div class="hbtns"><button type="button" class="round" id="findbtn" data-find="1" data-tip="검색" aria-label="검색" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="round" id="setbtn" data-set="1" data-tip="설정" aria-label="설정"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button></div></header>
 <main>
-<div id="navwrap"><nav class="jobbar" id="secs" aria-label="메뉴"></nav><nav class="jobbar" id="jobs" aria-label="직업 선택"></nav></div>
+<div id="navwrap"><nav class="jobbar" id="secs" aria-label="메뉴"></nav><div class="jw" id="jw"><nav class="jobbar" id="jobs" aria-label="직업 선택"></nav><button type="button" class="jarr l" id="jl" aria-label="이전 직업 보기" tabindex="-1">‹</button><button type="button" class="jarr r" id="jr" aria-label="다음 직업 보기" tabindex="-1">›</button></div></div>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="bar" id="bar"></div>
 <div id="out"></div>
@@ -266,7 +269,7 @@ function render0(){$("tip").classList.remove("on");
 const HOME_SRC=[["리안레드포드 님의 채제작 레벨링 종합시트","https://docs.google.com/spreadsheets/d/1P0VqTAP8aTevSUXYZ4JHMIk_3Z2XSQRZABgvmm8nhFk/edit?usp=sharing"],["파이널판타지14 한국 공식 가이드","http://guide.ff14.co.kr/"],["파이널판타지14 인벤","https://ff14.inven.co.kr/"],["타르토맛 타르트","https://ff14.tar.to/"],["FFXIV Wiki","https://ffxiv.consolegameswiki.com/wiki/FF14_Wiki"],["FFXIV GamerEscape","https://ffxiv.gamerescape.com/wiki/Main_Page"],["FFXIV Teamcraft","http://ffxivteamcraft.com/"],["고양이는 배고프다","http://ko.ff14angler.com/"],["갈론드툴(Garland Data)","https://www.garlandtools.org/db"]];
 const HOME_NOTE=["패치 등으로 공식 DB가 변경되어 맞지 않는 부분이 있을 수 있습니다.\n문의, 건의, 오탈자 제보, 정보제공, 수정요청 등 언제든 보내주세요.","우대서버 버프 수치는 포함되어 있지 않습니다.","우주개척 관련 시트는 아직 제작 예정 없습니다. 다른 유저분들이 배포한 좋은 가이드가 많으니 찾아봐주세요!","8.0 이후 변경사항은 글섭DB가 없는 관계로, 직접 캐릭터 육성하여 진도에 따라 천천히 업데이트할 예정입니다!"];
 const BUCKET={"gear":[["제작자 20레벨","https://ff14.tar.to/recipe/bucket3/kkfIiOVod","https://ffxivteamcraft.com/list/LXJkwCVpWrru6XCXSiEG"],["제작자 40레벨","https://ff14.tar.to/recipe/bucket3/kUwPstYdn","https://ffxivteamcraft.com/list/3JHBFnxBY2wTcPEufjaM"],["제작자 63레벨","https://ff14.tar.to/recipe/bucket3/N8G7XKndu","https://ffxivteamcraft.com/list/37M4RKnyZJHCUTxpLhHz"],["제작자 71레벨","https://ff14.tar.to/recipe/bucket3/GgURSiACt","https://ffxivteamcraft.com/list/R9jxpGEDSVWwCArp4Eoj"],["제작자 81레벨","https://ff14.tar.to/recipe/bucket3/TmVCE1m8E","https://ffxivteamcraft.com/list/AuWFrBZ1hiM22q54h1PS"],["제작자 91레벨","https://ff14.tar.to/recipe/bucket3/q7H8_4Aga","https://ffxivteamcraft.com/list/DmXyIfg4dOdCP4hHUdk8"],["채집가 20레벨","https://ff14.tar.to/recipe/bucket3/BPwLuJcJK","https://ffxivteamcraft.com/list/bsZB06E12p4iXmbgcHem"],["채집가 40레벨","https://ff14.tar.to/recipe/bucket3/P-fwSxvhD","https://ffxivteamcraft.com/list/YCf1Kf7a4QSAi92Wi7V2"],["채집가 63레벨","https://ff14.tar.to/recipe/bucket3/xg4vVCF3T","https://ffxivteamcraft.com/list/88I4a5jW67SZnEMm4X57"],["채집가 71레벨","https://ff14.tar.to/recipe/bucket3/VtGpPJauW","https://ffxivteamcraft.com/list/tFFL59Y2QYjqTCGJ7Jdw"],["채집가 81레벨","https://ff14.tar.to/recipe/bucket3/XGZlOVchK","https://ffxivteamcraft.com/list/jG9xie3aIkoLhHusSIm5"],["채집가 91레벨","https://ff14.tar.to/recipe/bucket3/-Xcewp4Ny","https://ffxivteamcraft.com/list/rvafzbeZZ0DkeolvwQQu"]],"jobs":[["목수","",""],["대장장이","https://ff14.tar.to/recipe/bucket3/mNvvPH-Ke",""],["갑주제작사","https://ff14.tar.to/recipe/bucket3/efFW8oH-k",""],["보석공예가","https://ff14.tar.to/recipe/bucket3/W75f2VklC",""],["가죽공예가","https://ff14.tar.to/recipe/bucket3/d0Vlnx361",""],["재봉사","https://ff14.tar.to/recipe/bucket3/PvAX0pZwX",""],["연금술사","https://ff14.tar.to/recipe/bucket3/pnHO-f2fH",""],["요리사","https://ff14.tar.to/recipe/bucket3/zX2BH193f",""]],"book":["제작 비전서 1~2권 개방","https://ff14.tar.to/recipe/bucket3/ZKMcUh31o","https://ffxivteamcraft.com/list/q9jbyYT88WVRWJfZwpxk"]};
-let UPDATES=[{version:"261211-2201",text:"레벨링 DB 사이트 공개"}];
+let UPDATES=[{version:"261212-1409",text:"레벨링 DB 사이트 공개"}];
 function loadUpdates(){try{fetch("updates.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(a=>{if(Array.isArray(a)&&a.length&&a.every(x=>x&&typeof(x.version||x.date)==="string"&&typeof x.text==="string")){UPDATES=a.map(x=>({version:x.version||x.date,text:x.text}));if(st.sec==="home")render()}}).catch(()=>{})}catch(e){}}
 function updHTML(){const u=UPDATES,f=u[0],rest=u.slice(1),line=`<b>현재 버전</b><time>${esc(f.version)}</time><span>${esc(f.text).replace(/\n/g," · ")}</span>`;return rest.length?`<details class="upd"><summary>${line}<i aria-hidden="true">▾</i></summary>${rest.map(x=>`<div class="ur"><time>${esc(x.version)}</time><span>${esc(x.text).replace(/\n/g," · ")}</span></div>`).join("")}</details>`:`<div class="upd"><div class="us">${line}</div></div>`}
 let BKO=true;document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("bkd"))BKO=d.open},true);
@@ -443,9 +446,9 @@ function calc(){__res=null;
     const its=isQ?(o.side?o.mats.map(mat):parseIt(o.it,s.n)):o.kind==="c"?[{n:o.n,hq:false,q:s.n}]:o.kind==="r"?o.mats.map(p=>{const x=mat(p);return{...x,q:x.q*s.n}}):parseIt(o.it,s.n);
     const nt=(o.kind||o.side)?[]:notesOf(o.it);s.items=o.kind==="r"?s.n:its.reduce((a,x)=>a+x.q,0);for(const x of its){const k=x.n+(x.hq?"|HQ":"");const p=agg.get(k);p?p.q+=x.q:agg.set(k,{...x})}
     const nm=isQ&&!o.side?`<a class="qlink" href="${escA(dbUrl(o.n))}" target="_blank" rel="noopener noreferrer">${esc(o.n)}</a>`:o.side?chip(nameItem(o.n)):esc(o.n);
-    const lab=isQ?(o.side?" · 부가 퀘스트":" · 직업 퀘스트"):o.kind==="c"?" · 소장품":o.kind==="r"?" · 이슈가르드 부흥":"";
-    return`<details class="sec stg${isQ?" stq":""}"${stOpen(i,stages.length)?" open":""}><summary class="sh"><span class="lv">${i+1}단계${lab}</span><span class="sn">${esc(fmtName(o.n))}</span><span class="cnt">Lv.${s.l}${i===0?` (경험치 ${K(s.xp)})`:""} → ${pos(s.after)}</span><span class="times">${isQ?"1회 한정":s.n.toLocaleString("ko-KR")+(ex?"회 납품":"회 완료")}</span><button type="button" class="exbtn" data-done="${i}">여기까지 완료</button>${isQ?`<button type="button" class="exbtn" data-ex="${escA(o.k)}">제외</button>`:""}</summary>
-    <div class="stb"><div class="stn">${nm}${o.c?` <span class="tag t2">${esc(o.c)}</span>`:""}</div>
+    const lab=isQ?(o.side?"부가 퀘스트":"직업 퀘스트"):o.kind==="c"?"소장품 납품":o.kind==="r"?"이슈가르드 부흥":"길드 의뢰";
+    return`<details class="sec stg${isQ?" stq":""}"${stOpen(i,stages.length)?" open":""}><summary class="sh"><span class="lv">${lab}</span><span class="sn">${esc(fmtName(o.n))}</span><span class="cnt">Lv.${s.l}${i===0?` (경험치 ${K(s.xp)})`:""} → ${pos(s.after)}</span><span class="times">${isQ?"1회 한정":s.n.toLocaleString("ko-KR")+(ex?"회 납품":"회 완료")}</span><button type="button" class="exbtn" data-done="${i}">여기까지 완료</button>${isQ?`<button type="button" class="exbtn" data-ex="${escA(o.k)}">제외</button>`:""}</summary>
+    <div class="stb"><div class="stn">${nm}</div>
     <div class="note">${isQ?`경험치 +${K(s.gain)} · 퀘스트 레벨 Lv.${o.l}`:ex?`1회 ${K(o.t)} 경험치 · 총 +${K(s.gain)} 경험치 · Lv.${o.l} 이후`:`1회 ${K(o.t)} 경험치 · 총 +${K(s.gain)} 경험치 · 의뢰 레벨 Lv.${o.l}${s.tk?` · 수주권 ${s.tk}장 · ${s.when?KST(s.when)+" 완료":"즉시"}`:""}`}</div>
     <div class="stit">${its.map(chip).join("")}${nt.map(x=>`<span class="pnote">${esc(x)}</span>`).join("")}</div></div></details>`}).join("");
   const sum=[...agg.values()],itemTotal=stages.reduce((a,s)=>a+(s.items||0),0);
@@ -458,7 +461,7 @@ function calc(){__res=null;
 function ui(){
   $("jobs").innerHTML=[...CRAFT,"|",...GATH].map(j=>j==="|"?'<span class="sep"></span>':`<button type="button" aria-pressed="${j===st.job}" data-j="${j}">${ico(j)}<span>${j}</span></button>`).join("");
   $("secs").innerHTML=SECS.map(([k,n])=>`<button type="button" aria-pressed="${k===st.sec}" data-sec="${k}">${n}</button>`).join("");
-  $("jobs").hidden=st.sec!=="job";
+  $("jw").hidden=st.sec!=="job";jbState();
   const subs=st.sec==="job"?[["quest","직업 퀘스트"],["guild","길드 의뢰"],["calc","레벨링 경로"]]:st.sec==="side"?SIDE_SRC.map(x=>[x,x]):st.sec==="coll"?COLL_KIND.map(x=>[x,x]):[];
   const curT=st.sec==="job"?st.tab:st.sec==="side"?st.sideSrc:st.collKind;
   $("tabs").hidden=!subs.length;
@@ -543,7 +546,7 @@ function openEditor(id){closeSet();closeMenu();const src=id?CUSTOM.find(c=>c.id=
   $("ce").classList.add("on");ceRender();ceLive()}
 function ceChips(T){return CE_ROLES.map(([k,n,d])=>`<button type="button" class="cer${ce.role===k?" on":""}${d&&ce.auto?" cd":""}" data-cerole="${k}"><i style="background:${T[k]}"></i>${n}</button>`).join("")}
 function ceRender(){const T=ceTheme();
-  $("ce").innerHTML=`<div class="ceh"><b>커스텀 테마</b><span class="cesw"><i id="cecur"></i><i id="ceorig"></i></span></div><input id="cename" class="cename" maxlength="12" value="${esc(ce.n)}" aria-label="테마 이름"><div class="cerole" id="cerole">${ceChips(T)}</div><div class="cesv" id="cesv"><div class="cek" id="cek"></div></div><label class="cesl">색조<input type="range" id="ceh" class="hue" min="0" max="360"></label><label class="cesl">채도<input type="range" id="ces" min="0" max="100"></label><label class="cesl">밝기<input type="range" id="cev" min="0" max="100"></label><div class="cehx"><input id="cehex" maxlength="7" spellcheck="false" aria-label="색상 코드"><span id="cewarn" class="cewarn"></span></div><label class="ceopt" data-tip="배경·카드·글자·강조색만 고르면 나머지를 자동으로 맞춰요"><input type="checkbox" id="ceauto"${ce.auto?" checked":""}> 자동 보정</label><label class="ceopt"><input type="checkbox" id="cehd"${ce.hd?" checked":""}> 단계 헤더를 강조색으로</label><div class="cebtn"><button type="button" class="exbtn" data-ce="cancel">닫기</button><button type="button" class="pill" aria-pressed="true" data-ce="save">저장</button></div>`;
+  $("ce").innerHTML=`<div class="ceh"><b>커스텀 테마</b><span class="cesw"><i id="cecur"></i><i id="ceorig"></i></span></div><input id="cename" class="cename" maxlength="12" value="${esc(ce.n)}" aria-label="테마 이름"><div class="cerole" id="cerole">${ceChips(T)}</div><div class="cesv" id="cesv"><div class="cek" id="cek"></div></div><label class="cesl">색조<input type="range" id="ceh" class="hue" min="0" max="360"></label><label class="cesl">채도<input type="range" id="ces" min="0" max="100"></label><label class="cesl">밝기<input type="range" id="cev" min="0" max="100"></label><div class="cehx"><input id="cehex" maxlength="7" spellcheck="false" aria-label="색상 코드"><span id="cewarn" class="cewarn"></span></div><label class="ceopt" data-tip="배경·카드·글자·강조색만 고르면 나머지를 자동으로 맞춰요"><input type="checkbox" id="ceauto"${ce.auto?" checked":""}> 자동 보정</label><label class="ceopt"><input type="checkbox" id="cehd"${ce.hd?" checked":""}> 경로 헤더를 강조색으로</label><div class="cebtn"><button type="button" class="exbtn" data-ce="cancel">닫기</button><button type="button" class="pill" aria-pressed="true" data-ce="save">저장</button></div>`;
   ceSync()}
 function ceSync(){if(!ce)return;const{h,s,v}=ce.hsv,T=ceTheme(),hex=T[ce.role],w=[];
   $("cesv").style.background=`linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(${h},100%,50%))`;
@@ -584,5 +587,18 @@ loadCustom();try{const k=localStorage.getItem("lvdb-theme");if(k&&getTheme(k))ap
 renderSet();
 if(typeof IntersectionObserver!=="undefined")new IntersectionObserver(([e])=>{$("fab").classList.toggle("on",!e.isIntersecting);$("fabset").classList.toggle("on",!e.isIntersecting);$("fabfind").classList.toggle("on",!e.isIntersecting);$("crumb").classList.toggle("on",!e.isIntersecting);if(e.isIntersecting)closeMenu()}).observe($("navwrap"));
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("[data-lb]");if(c){$("lbimg").src=DATA.imgs[+c.dataset.lb];$("lb").classList.add("on");return}if(e.target.closest&&e.target.closest("#lb"))$("lb").classList.remove("on")});
+
+function jbState(){const j=$("jobs"),w=$("jw");if(!j||!w)return;const can=j.scrollWidth>j.clientWidth+1;w.classList.toggle("cl",can&&j.scrollLeft>1);w.classList.toggle("cr",can&&j.scrollLeft+j.clientWidth<j.scrollWidth-1);j.classList.toggle("cs",can)}
+(()=>{const j=$("jobs");let sx=0,sl=0,down=false,moved=false,block=false;
+  j.addEventListener("scroll",jbState,{passive:true});addEventListener("resize",jbState);
+  j.addEventListener("wheel",e=>{if(j.scrollWidth<=j.clientWidth+1)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;const atS=j.scrollLeft<=0,atE=j.scrollLeft+j.clientWidth>=j.scrollWidth-1;if((d<0&&atS)||(d>0&&atE))return;e.preventDefault();j.scrollLeft+=d*(e.deltaMode===1?32:1)},{passive:false});
+  j.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||j.scrollWidth<=j.clientWidth+1)return;down=true;moved=false;sx=e.clientX;sl=j.scrollLeft});
+  addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;j.classList.add("drag")}if(moved){j.scrollLeft=sl-dx;e.preventDefault()}});
+  const end=()=>{if(!down)return;down=false;if(moved){block=true;setTimeout(()=>block=false,0)}j.classList.remove("drag")};
+  addEventListener("pointerup",end);addEventListener("pointercancel",end);
+  j.addEventListener("click",e=>{if(block){e.stopPropagation();e.preventDefault()}},true);
+  const go=d=>j.scrollBy({left:d*Math.max(160,j.clientWidth*.6),behavior:"smooth"});
+  $("jl").addEventListener("click",e=>{e.stopPropagation();go(-1)});$("jr").addEventListener("click",e=>{e.stopPropagation();go(1)});
+})();
 loadSt();applyUi();ui();loadUpdates();
 </script></body></html>
